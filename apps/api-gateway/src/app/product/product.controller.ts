@@ -1,0 +1,25 @@
+import { Controller, Get, Inject, OnModuleInit, Param } from '@nestjs/common';
+import { ClientGrpc } from '@nestjs/microservices';
+import {
+  PRODUCT_SERVICE_NAME,
+  PRODUCTS_PACKAGE_NAME,
+  ProductServiceClient,
+} from 'types/proto/products';
+
+@Controller('product')
+export class ProductController implements OnModuleInit {
+  private productService: ProductServiceClient;
+  constructor(
+    @Inject(PRODUCTS_PACKAGE_NAME) private readonly client: ClientGrpc,
+  ) {}
+
+  onModuleInit() {
+    this.productService =
+      this.client.getService<ProductServiceClient>(PRODUCT_SERVICE_NAME);
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.productService.getProduct({ productId: parseInt(id) });
+  }
+}

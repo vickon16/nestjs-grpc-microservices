@@ -1,0 +1,12 @@
+=> npx create-nx-workspace@latest --preset nest --name nestjs-grpc-microservices --appName api-gateway
+
+=> cd into nestjs-grpc-microservices
+
+run => "nx g @nx/nest:app apps/products"
+    => "nx g @nx/nest:controller apps/products/src/app/product"
+
+run => "nx g @nx/nest:app apps/orders"
+
+
+# Always run this command after creating new proto files
+=> nx generate-proto-types
